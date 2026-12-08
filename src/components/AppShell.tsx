@@ -37,13 +37,32 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-export default function AppShell({ children }: { children: React.ReactNode }) {
+function Account({ email }: { email?: string | null }) {
+  if (!email) return null;
+  return (
+    <div className="mt-6 border-t border-white/10 pt-4">
+      <p className="truncate px-2 text-xs text-slate-400">{email}</p>
+      <form action="/auth/signout" method="post">
+        <button className="mt-2 w-full rounded-xl bg-white/5 px-3 py-2 text-left text-sm hover:bg-white/10">Sign out</button>
+      </form>
+    </div>
+  );
+}
+
+export default function AppShell({ children, email }: { children: React.ReactNode; email?: string | null }) {
   const [open, setOpen] = useState(false);
+  const path = usePathname();
+
+  if (path.startsWith("/login")) {
+    return <main className="grid min-h-dvh place-items-center p-4">{children}</main>;
+  }
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-7xl">
       <aside className="glass sticky top-0 hidden h-dvh w-64 shrink-0 overflow-y-auto p-4 md:block">
         <div className="mb-6 px-2 text-lg font-semibold tracking-tight">HUR Digital Scripter</div>
         <Nav />
+        <Account email={email} />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -66,6 +85,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 Close
               </button>
               <Nav onNavigate={() => setOpen(false)} />
+              <Account email={email} />
             </div>
           </div>
         )}

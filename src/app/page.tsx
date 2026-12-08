@@ -58,6 +58,10 @@ export default function Home() {
             <span>Stage 1: foundation, design and navigation</span>
             <span className="text-volt">Done</span>
           </li>
+          <li className="flex items-center justify-between px-4 py-3 text-sm">
+            <span>Stage 2: sign-in, database and storage</span>
+            <span className="text-slate-400">Code ready, needs Supabase connection</span>
+          </li>
           {modules.map((m) => (
             <li key={m.slug} className="flex items-center justify-between px-4 py-3 text-sm">
               <span>{m.title}</span>

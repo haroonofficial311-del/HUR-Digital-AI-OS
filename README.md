@@ -4,7 +4,8 @@ AI content creation and automation workspace. Next.js 14, TypeScript, Tailwind C
 
 ## Status
 - Stage 1 (foundation, design, dashboard, 14 working navigation routes): done
-- Stages 2 to 12: not started. Each module page states its stage and what it needs.
+- Stage 2 (Supabase sign-in, database with row-level security, private storage bucket): code ready. Needs a Supabase project: run `supabase/migrations/0001_init.sql` and set the two `NEXT_PUBLIC_SUPABASE_*` variables.
+- Stages 3 to 12: not started. Each module page states its stage and what it needs.
 
 ## Run
 ```
